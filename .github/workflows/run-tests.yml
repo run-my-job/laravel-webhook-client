@@ -1,16 +1,9 @@
 name: run-tests
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       fail-fast: false
@@ -18,14 +11,15 @@ jobs:
         php: [8.4, 8.3]
         laravel: ['11.*', '12.*']
         dependency-version: [prefer-lowest, prefer-stable]
-        os: [ubuntu-latest]  
+        os: [ubuntu-latest]
         include:
           - laravel: 12.*
             testbench: ^10.0
           - laravel: 11.*
             testbench: ^9.0
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.dependency-version }} - ${{ matrix.os }}
+    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ 
+      matrix.dependency-version }} - ${{ matrix.os }}
 
     steps:
       - name: Checkout code
@@ -35,7 +29,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, 
+            pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
           coverage: none
 
       - name: Setup problem matchers
